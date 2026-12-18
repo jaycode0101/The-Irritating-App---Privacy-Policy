@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — The Irritating App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13161f;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f6f7fb;
+      --muted: #a4acb9;
+      --accent: #ffc629;
+      --green: #33a374;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7fb;
+        --surface: #ffffff;
+        --border: rgba(18, 22, 34, 0.09);
+        --text: #12151f;
+        --muted: #5a6375;
+        --accent: #d48900;
+        --green: #128056;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px 80px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 30px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .highlight {
+      border-left: 3px solid var(--green);
+      padding-left: 14px;
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="eyebrow">Google Play Compliant • Local-First Privacy</span>
+      <h1>Privacy Policy — The Irritating App</h1>
+      <p class="meta">Package ID: <strong>com.irritating.app</strong> &bull; Effective Date: December 18, 2026</p>
+    </header>
+
+    <section>
+      <h2>1. Zero Ads, Zero Accounts, Local-First Storage</h2>
+      <p>
+        <strong>The Irritating App</strong> helps you stay focused during study and work sessions without collecting personal profiles.
+        Version 1 does not require account login, includes zero third-party advertising SDKs, and runs no behavioral analytics trackers.
+      </p>
+      <p>
+        Your focus timers, chosen allowlist app slots, 21-Day Challenge day progress, roast preferences, exam selection, and daily allowance counters are stored strictly locally on your device using Android Room and Jetpack DataStore.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. AccessibilityService API Prominent Disclosure &amp; Usage</h2>
+      <p>
+        To detect when you attempt to open a distracting application or web browser during an active focus session or after exhausting your 21-minute daily Challenge budget, The Irritating App requests optional access to Android's <strong>AccessibilityService API</strong>.
+      </p>
+      <div class="highlight">
+        <ul>
+          <li><strong>Not an Accessibility Tool:</strong> Declared with <code>android:isAccessibilityTool="false"</code> and used solely for user-initiated screen-time management and app blocking.</li>
+          <li><strong>No Content Reading:</strong> Configured with <code>android:canRetrieveWindowContent="false"</code>. The app only inspects foreground package transition events (<code>TYPE_WINDOW_STATE_CHANGED</code> / <code>TYPE_WINDOWS_CHANGED</code>). It <strong>never</strong> reads passwords, messages, emails, banking fields, keystrokes, or screen pixels.</li>
+          <li><strong>Never Shared:</strong> Detected app-open events are evaluated in real time on your device and never transmitted to any remote server.</li>
+          <li><strong>Exemptions &amp; User Control:</strong> Emergency calls, dialer, contacts, and active Play Billing/UPI checkout flows are never blocked. You retain full control to pause or revoke Accessibility access in Android Settings at any time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Additional Device Permissions We Request (Optional &amp; User-Consented)</h2>
+      <ul>
+        <li><strong>Usage Data Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Local backup foreground package detection if Accessibility is unavailable or paused by OEM battery management.</li>
+        <li><strong>Appear on Top (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Displays the focus lock intervention screen immediately when a blocked app opens.</li>
+        <li><strong>Do Not Disturb Access (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Silences distracting notifications only while an active session runs (when enabled by you) and restores your prior ringer state automatically at zero.</li>
+        <li><strong>Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>):</strong> Renders active timer countdown status notifications and triggers scheduled focus blocks at the times you choose.</li>
+        <li><strong>No Broad App Inventory:</strong> We do <strong>not</strong> request <code>QUERY_ALL_PACKAGES</code>; only standard launcher and utility queries are used to let you pick your focus slots.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Google Play Billing &amp; Receipt Verification</h2>
+      <p>
+        Optional in-app purchases (21-Day Challenge entry, Early Exit, Instant Challenge Turn-Off, and Pro Studio Yearly) are processed securely by <strong>Google Play Billing</strong>. We never see, store, or process credit card numbers or UPI PINs.
+      </p>
+      <p>
+        When verifying an active purchase token with the Google Play Developer API through our backend Cloud Function, the app transmits only the Google Play <strong>product ID</strong>, <strong>order ID</strong>, <strong>purchase token</strong>, and an anonymous randomly generated local <strong>install instance UUID</strong> (for purchase acknowledgement and fraud prevention).
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Data Deletion, Retention &amp; Clear Data</h2>
+      <p>
+        Because session history and settings live locally on your device, clearing the app's storage in Android Settings or uninstalling the app immediately deletes all local app data. Any remaining Play Store purchase entitlements can be restored cleanly via Google Play's native purchase history on reinstall.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Children's Privacy</h2>
+      <p>
+        The Irritating App is intended for general audiences aged 13 and older (with an optional 18+ confirmed "Roast" sarcasm tone). We do not knowingly collect personal information from children under 13.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Changes &amp; Contact Information</h2>
+      <p>
+        We may update this Privacy Policy alongside app updates. Any updates will be published on this page with an updated effective date.
+      </p>
+      <p>
+        If you have privacy or data-deletion questions, contact the developer at:<br />
+        <strong>Email:</strong> <a href="mailto:jayeshshewale112233@gmail.com">jayeshshewale112233@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 The Irritating App &bull; Hosted for Google Play &amp; In-App Access
+    </footer>
+  </main>
+</body>
+</html>
